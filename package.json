@@ -1,0 +1,80 @@
+{
+  "name": "exam-deployer-electron",
+  "version": "0.1.0",
+  "description": "Aplicación de escritorio para el despliegue y limpieza automatizada de entornos de examen mediante SSH y SFTP.",
+  "author": "Departamento de Informatica <docencia@local>",
+  "homepage": "https://local.docencia/exam-deployer-electron",
+  "main": "./out/main/index.js",
+  "scripts": {
+    "postinstall": "node -e \"require('electron')\"",
+    "dev": "electron-vite dev --noSandbox",
+    "build": "electron-vite build",
+    "preview": "electron-vite preview --noSandbox",
+    "build:linux": "electron-vite build && electron-builder --linux",
+    "build:deb": "electron-vite build && electron-builder --linux deb",
+    "build:win": "electron-vite build && electron-builder --win"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "dependencies": {
+    "lucide-react": "^1.79.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "ssh2": "^1.17.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-react": "^6.3.0",
+    "electron": "^45.4.1",
+    "electron-builder": "^26.18.0",
+    "electron-vite": "^6.0.0",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.3.8"
+  },
+  "build": {
+    "appId": "es.docencia.exam-deployer-electron",
+    "productName": "Despliegue de Exámenes",
+    "npmRebuild": false,
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "files": [
+      "out/**/*",
+      "!out/**/*.map",
+      "package.json"
+    ],
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "executableName": "exam-deployer-electron",
+      "category": "Education",
+      "icon": "build/icon.png",
+      "maintainer": "Departamento de Informatica <docencia@local>",
+      "desktop": {
+        "entry": {
+          "Name": "Despliegue de Exámenes",
+          "Comment": "Despliegue y limpieza automatizada de entornos de examen vía SSH/SFTP"
+        }
+      }
+    },
+    "deb": {
+      "packageName": "exam-deployer-electron"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "signAndEditExecutable": false
+    }
+  }
+}
